@@ -1,0 +1,23 @@
+cd /d "D:\Software design and architecture\weather-event-project"
+.venv\Scripts\activate
+
+Show the starting state (empty or current backlog):
+
+python status.py
+
+Publish live weather events for Hervanta/Tampere, Helsinki, and Oulu to Upstash Redis:
+
+python producer.py
+
+Prove decoupling (events are queued in Redis before the consumer runs):
+
+python status.py
+
+Consume events, evaluate alert rules, and save to Neon PostgreSQL:
+
+python consumer.py
+
+Confirm the queue is empty and new readings/alerts are saved:
+
+python status.py
+
